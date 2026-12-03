@@ -1,0 +1,65 @@
+# Antigravity Ignore Rules
+# ระบุไฟล์และโฟลเดอร์ที่ไม่จำเป็นต้องอ่านหรือวิเคราะห์เพื่อประหยัด Context และป้องกันการแก้ไขไฟล์ระบบโดยไม่ตั้งใจ
+
+# Dependencies & Lockfiles
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+
+# Build, Coverage & Cache Outputs
+dist/
+build/
+coverage/
+.cache/
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+
+# Environment & Secrets
+.env*
+
+# Logs & Temporary Files
+logs/
+*.log
+*-debug.log*
+.tmp-*
+.claude-replay.*
+
+# Platform-managed & Figma Internal Tooling (ห้ามแก้ไขสคริปต์ระบบภายใน)
+.figma/design-context/
+.figma/make/analyze-routes
+.figma/make/deploy
+.figma/make/deploy-preview
+.figma/make/deploy.json
+.figma/make/dev
+.figma/make/format
+.figma/make/install
+.figma/make/langserver
+.plugins/
+.opencode-skills/
+
+# Binary Assets
+public/favicon.png
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.woff
+*.woff2
+*.ttf
+*.eot
+*.mp4
+*.zip
+*.pdf
+
+# Version Control, OS & Editor Files
+.git/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

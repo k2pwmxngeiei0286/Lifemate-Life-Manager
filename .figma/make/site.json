@@ -1,0 +1,12 @@
+{
+  "title": "Lifemate — Personal Life Manager",
+  "language": "en",
+  "description": "Manage your schedule, notes, to-dos, and expenses in one friendly personal life app, with AI chat that turns everyday requests into organized actions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
