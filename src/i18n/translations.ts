@@ -217,6 +217,24 @@ export interface TranslationDictionary {
     todayLabel: string
     yesterdayLabel: string
   }
+  auth: {
+    title: string
+    registerTitle: string
+    subtitle: string
+    username: string
+    displayName: string
+    password: string
+    loginButton: string
+    registerButton: string
+    switchToRegister: string
+    switchToLogin: string
+    fillDemo: string
+    demoHint: string
+    invalidCredentials: string
+    usernameTaken: string
+    passwordTooShort: string
+    logout: string
+  }
 }
 
 export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
@@ -464,6 +482,24 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       todayLabel: 'Today',
       yesterdayLabel: 'Yesterday',
     },
+    auth: {
+      title: 'Lifemate',
+      registerTitle: 'Create Account',
+      subtitle: 'Sign in to continue to Lifemate',
+      username: 'Username',
+      displayName: 'Display name',
+      password: 'Password',
+      loginButton: 'Login',
+      registerButton: 'Sign up',
+      switchToRegister: 'Need an account? Sign up',
+      switchToLogin: 'Already have an account? Login',
+      fillDemo: 'Use demo account',
+      demoHint: 'Demo: username "avery" / password "lifemate"',
+      invalidCredentials: 'Invalid Credentials..!!',
+      usernameTaken: 'Username already exists!',
+      passwordTooShort: 'Password must be at least 4 characters',
+      logout: 'Sign out',
+    },
   },
   th: {
     app: {
@@ -702,6 +738,24 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       itemRemovedNotice: (label) => `ลบ “${label}” แล้ว`,
       todayLabel: 'วันนี้',
       yesterdayLabel: 'เมื่อวาน',
+    },
+    auth: {
+      title: 'Lifemate',
+      registerTitle: 'สมัครสมาชิก',
+      subtitle: 'เข้าสู่ระบบเพื่อใช้งาน Lifemate',
+      username: 'ชื่อผู้ใช้',
+      displayName: 'ชื่อที่แสดงในแอป',
+      password: 'รหัสผ่าน',
+      loginButton: 'เข้าสู่ระบบ',
+      registerButton: 'สมัครสมาชิก',
+      switchToRegister: 'ยังไม่มีบัญชี? สมัครสมาชิก',
+      switchToLogin: 'มีบัญชีอยู่แล้ว? กลับไปเข้าสู่ระบบ',
+      fillDemo: 'ใช้บัญชีทดลอง',
+      demoHint: 'บัญชีทดลอง: ชื่อผู้ใช้ "avery" / รหัสผ่าน "lifemate"',
+      invalidCredentials: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง..!!',
+      usernameTaken: 'ชื่อผู้ใช้นี้ถูกใช้งานแล้ว!',
+      passwordTooShort: 'รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร',
+      logout: 'ออกจากระบบ',
     },
   },
 }

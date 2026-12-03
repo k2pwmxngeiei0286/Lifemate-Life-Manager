@@ -8,40 +8,28 @@
 
 | ช่วงวันที่ | รอบการทำงาน | สรุปผลลัพธ์หลัก |
 | :--- | :--- | :--- |
-| 2026-11-28 | Initial Setup & Extraction (Steps 0–4) | วางเอกสารโครงการ, สร้าง `.antigravityignore`, แยก `types/`, `constants/`, `utils/`, `components/`, `features/` ออกจาก `App.tsx`, แก้ไข `DBG-001`–`DBG-007` |
-| 2026-12-03 | Audit, Refactoring & Docs Cleanup (Steps 1–4) | อัปเดต `.antigravityignore`/`.gitignore`, แก้ Vite/CSS/Parser/A11y (`DBG-011`–`DBG-018`), แยก Modal/Utils จาก View หลัก, จัดระเบียบ `docs/` |
+| 2026-11-28 | Initial Setup & Extraction (Steps 0–4) | วางเอกสารโครงการ, สร้าง `.antigravityignore`, แยกโครงสร้าง `src/`, แก้ไข `DBG-001`–`DBG-007` |
+| 2026-12-03 | Audit, Refactoring & Docs Cleanup (Steps 1–4) | อัปเดต `.antigravityignore`/`.gitignore`, แก้ Vite/CSS/Parser/A11y (`DBG-011`–`DBG-018`), แยก Modal/Utils จาก View หลัก |
+| 2026-12-03 | Bilingual TH/EN, Delete/Undo & Real Features (Steps 1–5) | สร้าง i18n TH/EN, `localStorage` persistence, `UndoToast`, ลบครบจุด, `ProfileModal`, Notifications, Voice API, TH AI Parser |
+| 2026-12-03 | Login UI, Client Auth & Database Schema (Steps 1–4) | สร้างหน้า Login พร้อมลูกตาตามเมาส์, ระบบ Auth/Register/Logout ฝั่ง Client และ [`database/schema.sql`](../database/schema.sql) 8 ตาราง |
 
 ---
 
-## ตารางความคืบหน้ารอบปัจจุบัน (2026-12-03 — Bilingual TH/EN, Delete/Undo & Real Features)
+## ตารางความคืบหน้ารอบปัจจุบัน (2026-12-03 — Bunny Login & Lifemate Theme)
 
 | วันที่ | Step | สถานะ | สรุปการดำเนินการ |
 | :--- | :--- | :---: | :--- |
-| 2026-12-03 | Step 1: i18n Foundation & Persistence | เสร็จสิ้น | เพิ่ม `Language`/`UserProfile`/`AssistantCreatedRef` ใน `life.ts`, สร้าง `i18n/translations.ts`, `i18n/LanguageContext.tsx`, `utils/storage.ts` และเชื่อม `localStorage` ใน `App.tsx` |
-| 2026-12-03 | Step 2: Language Switcher & UI Translation | เสร็จสิ้น | เพิ่มปุ่มสลับภาษา `EN / ไทย` ใน `Header.tsx`, ปรับคำทักทายตามช่วงเวลาจริง, และแปล UI + วันที่ตาม `locale` ครบทุกหน้า |
-| 2026-12-03 | Step 3: Delete & Undo Expansion | เสร็จสิ้น | สร้าง `UndoToast.tsx`, เพิ่มลบด่วนบนการ์ดโน้ตและแถวกิจกรรม, Clear completed To-do, ลบ/ยกเลิกรายการที่ Lumi เพิ่ม, ลบข้อความแชต, และแก้ไข/ลบใน `TransactionModal` |
-| 2026-12-03 | Step 4: Real Interactive Features & TH AI Parser | เสร็จสิ้น | สร้าง `ProfileModal.tsx` (แก้ชื่อ/ภาษา/Export JSON/Reset Demo), เชื่อม Notifications Popover จริง, เมนูตัวเลือกแชต, Web Speech API และ `aiParser.ts` รองรับไทย+อังกฤษ |
-| 2026-12-03 | Step 5: Verification & Docs Sync | เสร็จสิ้น | ตรวจสอบ `tsc`, `npm run build`, `oxfmt`, Static Scan และลิงก์เอกสารทั้งหมดผ่านครบ พร้อมอัปเดต `aboutproject.md`, `Debug.md` และ `log.md` |
+| 2026-12-03 | Step 1: Rabbit Mascot & Lifemate Color Theme | เสร็จสิ้น | เปลี่ยนมาสคอตแพนด้าเป็นกระต่าย (`BunnyMascot.tsx`, `BunnyLoginView.tsx`, `bunnyLogin.css`), ปรับโทนสี/ฟอนต์/การ์ดให้เข้ากับ `src/index.css` และตั้งหัวข้อ `auth.title` เป็น `'Lifemate'` |
+| 2026-12-03 | Step 2: Docs Sync & Final Verification | เสร็จสิ้น | อัปเดต `aboutproject.md`, `Debug.md`, `log.md` และรันตรวจ `tsc`, `npm run build`, `oxfmt`, Static Scan และ Relative Links ผ่านครบ |
 
 ---
 
 ## รายละเอียดบันทึกการทำงานรอบปัจจุบัน (2026-12-03)
 
-### Step 1 — ระบบภาษา (i18n Foundation) & `localStorage` Persistence
-- **สร้างใหม่:** [`src/i18n/translations.ts`](../src/i18n/translations.ts), [`src/i18n/LanguageContext.tsx`](../src/i18n/LanguageContext.tsx), [`src/utils/storage.ts`](../src/utils/storage.ts) (พร้อม Runtime Type Guards ตรวจสอบ JSON ทุก Collection)
-- **แก้ไข:** [`src/types/life.ts`](../src/types/life.ts), [`src/utils/date.ts`](../src/utils/date.ts) (`locale` support), [`src/main.tsx`](../src/main.tsx), [`src/App.tsx`](../src/App.tsx)
+### Step 1 — Rabbit Mascot & Lifemate Color Theme (`src/features/auth/`)
+- **สร้างใหม่ (แทนไฟล์ Panda เดิม):** [`src/features/auth/bunnyLogin.css`](../src/features/auth/bunnyLogin.css) (ครอบใต้ `.bunny-login-screen` ใช้สี `#fbf7f3`, `--color-coral`, `--color-blush`, `--color-ink`, `--color-muted`, `--color-line`, ฟอนต์ `Fraunces`/`DM Sans` และขอบอุ่นให้มือ/เท้ากระต่ายตัดกับพื้นขาว), [`BunnyMascot.tsx`](../src/features/auth/BunnyMascot.tsx) (หูกระต่ายทรงสูง, แก้มชมพู, จมูก `--color-coral`, ปาก `ω` และลูกตาตามเมาส์), [`BunnyLoginView.tsx`](../src/features/auth/BunnyLoginView.tsx) (คงแอนิเมชัน `.up`, `.wrong-entry`, Speech Bubble `.bunny-alert`)
+- **แก้ไข:** [`src/App.tsx`](../src/App.tsx), [`src/utils/auth.ts`](../src/utils/auth.ts), [`src/i18n/translations.ts`](../src/i18n/translations.ts)
 
-### Step 2 — ปุ่มสลับภาษา `EN / ไทย` และแปล UI ทั้งระบบ
-- **แก้ไข:** [`Header.tsx`](../src/components/layout/Header.tsx), [`Sidebar.tsx`](../src/components/layout/Sidebar.tsx), [`Modal.tsx`](../src/components/ui/Modal.tsx), [`App.tsx`](../src/App.tsx), [`HomeView.tsx`](../src/features/assistant/HomeView.tsx), [`AssistantAside.tsx`](../src/features/assistant/AssistantAside.tsx), [`calendarUtils.ts`](../src/features/calendar/calendarUtils.ts), [`CalendarView.tsx`](../src/features/calendar/CalendarView.tsx), [`EventModal.tsx`](../src/features/calendar/EventModal.tsx), [`NotesView.tsx`](../src/features/notes/NotesView.tsx), [`NoteModal.tsx`](../src/features/notes/NoteModal.tsx), [`ExpensesView.tsx`](../src/features/expenses/ExpensesView.tsx), [`TransactionModal.tsx`](../src/features/expenses/TransactionModal.tsx), [`expenseUtils.ts`](../src/features/expenses/expenseUtils.ts)
-
-### Step 3 — เพิ่มฟังก์ชันลบข้อมูลครบทุกจุดและระบบ Undo
-- **สร้างใหม่:** [`src/components/ui/UndoToast.tsx`](../src/components/ui/UndoToast.tsx)
-- **แก้ไข:** [`App.tsx`](../src/App.tsx), [`HomeView.tsx`](../src/features/assistant/HomeView.tsx) (ลบรายการที่ Lumi เพิ่ม + ลบข้อความแชต), [`CalendarView.tsx`](../src/features/calendar/CalendarView.tsx) (ลบด่วนในแผงวัน), [`NotesView.tsx`](../src/features/notes/NotesView.tsx) (ลบด่วนบนการ์ดโน้ต + Clear completed To-do), [`ExpensesView.tsx`](../src/features/expenses/ExpensesView.tsx) และ [`TransactionModal.tsx`](../src/features/expenses/TransactionModal.tsx) (รองรับแก้ไขและลบใน Modal)
-
-### Step 4 — เปลี่ยนฟีเจอร์ Mock ให้ใช้งานได้จริง + รองรับคำสั่งไทย
-- **สร้างใหม่:** [`src/components/layout/ProfileModal.tsx`](../src/components/layout/ProfileModal.tsx)
-- **แก้ไข:** [`Header.tsx`](../src/components/layout/Header.tsx) (Notifications Popover จริง), [`Sidebar.tsx`](../src/components/layout/Sidebar.tsx) (เปิด ProfileModal), [`HomeView.tsx`](../src/features/assistant/HomeView.tsx) (More Options Menu + Web Speech API พร้อม Cleanup), [`aiParser.ts`](../src/utils/aiParser.ts) (รองรับคำสั่งและคำตอบภาษาไทย-อังกฤษ), [`App.tsx`](../src/App.tsx)
-
-### Step 5 — อัปเดตเอกสารและตรวจสอบขั้นสุดท้าย
+### Step 2 — Verification & Documentation Sync
 - **แก้ไข:** [`docs/aboutproject.md`](./aboutproject.md), [`docs/Debug.md`](./Debug.md), [`docs/log.md`](./log.md)
 - **ผลการตรวจสอบสุดท้าย:** `tsc --noEmit --noUnusedLocals --noUnusedParameters`, `npm run build`, `oxfmt --check src`, Static Scan และ Relative Links ผ่านครบทั้งหมด

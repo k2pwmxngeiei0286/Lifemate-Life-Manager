@@ -1,0 +1,566 @@
+/* ครอบ CSS ทั้งหมดของหน้า Login ไว้ใต้ .bunny-login-screen เพื่อใช้โทเคนธีมหลักของ Lifemate โดยไม่ชนหน้าอื่น */
+.bunny-login-screen {
+  --bunny-fur: #fffdf9;
+  --bunny-fur-border: #e4d4cd;
+  --bunny-ear-pink: #f6c9c1;
+  --bunny-pad-pink: #f4cbc4;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 72% 0%, rgba(251, 225, 220, 0.72), transparent 36%),
+    radial-gradient(circle at 18% 86%, rgba(249, 225, 222, 0.52), transparent 34%), #fbf7f3;
+  padding: 24px 16px 48px;
+  text-align: center;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+}
+
+.bunny-login-screen *,
+.bunny-login-screen *::before,
+.bunny-login-screen *::after {
+  box-sizing: border-box;
+}
+
+.bunny-login-topbar {
+  margin: 0 auto;
+  display: flex;
+  max-width: 960px;
+  justify-content: flex-end;
+}
+
+.bunny-login-screen .bunny {
+  position: relative;
+  margin: 12px auto 0;
+  width: 200px;
+  padding-top: 88px;
+  padding-bottom: 36px;
+}
+
+/* หูกระต่ายทรงสูงและหูชั้นในสีชมพูบลัช ซ้อนด้านหลังศีรษะ */
+.bunny-login-screen .ear {
+  position: absolute;
+  left: 34px;
+  top: 2px;
+  z-index: 5;
+  height: 112px;
+  width: 48px;
+  transform: rotate(-11deg);
+  border: 1.5px solid var(--bunny-fur-border);
+  border-radius: 50% 50% 42% 42% / 60% 60% 35% 35%;
+  background: var(--bunny-fur);
+  box-shadow: 0 6px 14px rgba(88, 62, 54, 0.08);
+}
+
+.bunny-login-screen .ear.rgt {
+  left: auto;
+  right: 34px;
+  transform: rotate(11deg);
+}
+
+.bunny-login-screen .ear-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  margin: auto;
+  height: 72px;
+  width: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--bunny-ear-pink) 0%, var(--color-blush) 100%);
+}
+
+.bunny-login-screen .face {
+  position: relative;
+  z-index: 50;
+  margin: 0 auto;
+  height: 184px;
+  width: 204px;
+  border: 1.5px solid var(--bunny-fur-border);
+  border-radius: 50% 50% 46% 46% / 54% 54% 44% 44%;
+  background: var(--bunny-fur);
+  box-shadow: 0 12px 26px rgba(88, 62, 54, 0.1);
+}
+
+.bunny-login-screen .eye-white {
+  position: absolute;
+  left: 42px;
+  top: 62px;
+  z-index: 500;
+  height: 30px;
+  width: 30px;
+  overflow: hidden;
+  border: 1.5px solid var(--bunny-fur-border);
+  border-radius: 100%;
+  background: #ffffff;
+}
+
+.bunny-login-screen .eye-white.rgt {
+  left: auto;
+  right: 42px;
+}
+
+.bunny-login-screen .eye-ball {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  max-height: 10px;
+  max-width: 10px;
+  transition: 0.1s;
+}
+
+.bunny-login-screen .eye-ball::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  width: 20px;
+  border-radius: 100%;
+  /* ใส่ประกายตาเล็กน้อยด้วย radial-gradient เพื่อให้ดวงตากระต่ายดูมีชีวิตชีวา */
+  background: radial-gradient(circle at 6px 6px, #ffffff 0 2.2px, var(--color-ink) 2.6px);
+}
+
+.bunny-login-screen .cheek {
+  position: absolute;
+  left: 24px;
+  top: 98px;
+  height: 15px;
+  width: 28px;
+  border-radius: 50%;
+  background: var(--color-blush);
+}
+
+.bunny-login-screen .cheek.rgt {
+  left: auto;
+  right: 24px;
+}
+
+.bunny-login-screen .nose {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 97px;
+  margin: auto;
+  height: 14px;
+  width: 20px;
+  border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+  background: var(--color-coral);
+}
+
+.bunny-login-screen .mouth {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 111px;
+  margin: auto;
+  height: 12px;
+  width: 28px;
+}
+
+.bunny-login-screen .mouth::before,
+.bunny-login-screen .mouth::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 10px;
+  width: 14px;
+  border: 2px solid var(--color-ink);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+
+.bunny-login-screen .mouth::before {
+  left: 1px;
+}
+
+.bunny-login-screen .mouth::after {
+  right: 1px;
+}
+
+.bunny-login-screen .body {
+  position: absolute;
+  left: -22px;
+  top: 254px;
+  height: 318px;
+  width: 244px;
+  border: 1.5px solid var(--bunny-fur-border);
+  border-radius: 110px 110px 96px 96px / 120px 120px 90px 90px;
+  background: var(--bunny-fur);
+  box-shadow: 0 10px 24px rgba(88, 62, 54, 0.08);
+}
+
+.bunny-login-screen .body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38px;
+  margin: auto;
+  height: 130px;
+  width: 124px;
+  border-radius: 50%;
+  background: var(--color-cream);
+}
+
+/* ใส่เส้นขอบสีอุ่นให้มือและเท้าเพื่อให้ตัดกับพื้นหลังการ์ดสีขาวอย่างชัดเจน */
+.bunny-login-screen .hand,
+.bunny-login-screen .hand::after,
+.bunny-login-screen .hand::before {
+  position: absolute;
+  left: -26px;
+  top: 56px;
+  margin: 5px;
+  height: 30px;
+  width: 42px;
+  border: 1.5px solid var(--bunny-fur-border);
+  border-radius: 50px;
+  background: var(--bunny-fur);
+  box-shadow: 0 3px 8px rgba(88, 62, 54, 0.1);
+}
+
+.bunny-login-screen .hand::after,
+.bunny-login-screen .hand::before {
+  content: '';
+  left: -5px;
+  top: 11px;
+}
+
+.bunny-login-screen .hand::before {
+  top: 24px;
+}
+
+.bunny-login-screen .hand.rgt,
+.bunny-login-screen .rgt.hand::after,
+.bunny-login-screen .rgt.hand::before {
+  left: auto;
+  right: -26px;
+}
+
+.bunny-login-screen .hand.rgt::after,
+.bunny-login-screen .hand.rgt::before {
+  left: auto;
+  right: -5px;
+}
+
+.bunny-login-screen .foot {
+  position: absolute;
+  left: -68px;
+  top: 472px;
+  z-index: 1400;
+  height: 114px;
+  width: 82px;
+  border: 1.5px solid var(--bunny-fur-border);
+  border-radius: 42px 42px 40px 40px / 30px 30px 62px 62px;
+  background: var(--bunny-fur);
+  box-shadow: 0 8px 18px rgba(88, 62, 54, 0.12);
+}
+
+.bunny-login-screen .foot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  margin: auto;
+  height: 54px;
+  width: 48px;
+  border-radius: 100%;
+  background: var(--color-blush);
+}
+
+.bunny-login-screen .foot .finger,
+.bunny-login-screen .foot .finger::after,
+.bunny-login-screen .foot .finger::before {
+  position: absolute;
+  right: 8px;
+  top: 14px;
+  height: 28px;
+  width: 20px;
+  border-radius: 100%;
+  background: var(--bunny-pad-pink);
+}
+
+.bunny-login-screen .foot .finger::after,
+.bunny-login-screen .foot .finger::before {
+  content: '';
+  right: 26px;
+  top: -3px;
+  width: 18px;
+}
+
+.bunny-login-screen .foot .finger::before {
+  right: 48px;
+  top: 3px;
+}
+
+.bunny-login-screen .foot.rgt {
+  left: auto;
+  right: -68px;
+}
+
+.bunny-login-screen .foot.rgt .finger,
+.bunny-login-screen .foot.rgt .finger::after,
+.bunny-login-screen .foot.rgt .finger::before {
+  left: 8px;
+  right: auto;
+}
+
+.bunny-login-screen .foot.rgt .finger::after {
+  left: 26px;
+  right: auto;
+}
+
+.bunny-login-screen .foot.rgt .finger::before {
+  left: 48px;
+  right: auto;
+}
+
+.bunny-login-form {
+  position: relative;
+  z-index: 500;
+  margin: auto;
+  display: block;
+  min-height: 310px;
+  max-width: 400px;
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background: #ffffff;
+  padding: 28px 38px 30px;
+  box-shadow: var(--shadow-card);
+  transform: translateY(-50px);
+  transition: transform 0.3s ease;
+}
+
+.bunny-login-form.up {
+  transform: translateY(-136px);
+}
+
+.bunny-login-form h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.bunny-login-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.bunny-login-screen .bunny-btn {
+  margin-top: 26px;
+  height: 42px;
+  width: 100%;
+  max-width: 190px;
+  cursor: pointer;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 14px;
+  background: var(--color-coral);
+  padding: 6px 14px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  /* คงลูกเล่นเติมสีด้วย inset shadow แบบต้นฉบับ โดยเปลี่ยนจาก --color-ink เป็น --color-coral เมื่อ Hover */
+  box-shadow: 0 50px var(--color-ink) inset;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.15s ease;
+}
+
+.bunny-login-screen .bunny-btn:hover {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 var(--color-ink) inset;
+}
+
+.bunny-login-screen .bunny-btn:focus-visible {
+  outline: 3px solid rgba(232, 117, 105, 0.35);
+  outline-offset: 2px;
+}
+
+.bunny-login-screen .form-group {
+  position: relative;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.bunny-login-screen .form-group + .form-group {
+  margin-top: 26px;
+}
+
+.bunny-login-screen .form-group .form-label {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 6px;
+  z-index: 1;
+  transition: 0.3s;
+}
+
+.bunny-login-screen .form-group .form-control {
+  position: relative;
+  z-index: 3;
+  height: 36px;
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--color-line);
+  background: none;
+  padding: 6px 0;
+  color: var(--color-ink);
+  outline: none;
+  transition: 0.3s;
+}
+
+.bunny-login-screen .form-group .form-control:focus-visible {
+  outline: 2px solid rgba(232, 117, 105, 0.25);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.bunny-login-screen .form-group .form-control:focus,
+.bunny-login-screen .form-group .form-control:valid,
+.bunny-login-screen .form-group .form-control.has-value {
+  border-color: var(--color-coral);
+  box-shadow: 0 1px var(--color-coral);
+}
+
+.bunny-login-screen .form-group .form-control:focus + .form-label,
+.bunny-login-screen .form-group .form-control:valid + .form-label,
+.bunny-login-screen .form-group .form-control.has-value + .form-label {
+  transform: translateY(-16px);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-coral);
+}
+
+.bunny-login-screen .bunny-alert {
+  pointer-events: none;
+  position: absolute;
+  right: -176px;
+  top: -290px;
+  z-index: 200;
+  max-width: 220px;
+  border: 1.5px solid rgba(232, 117, 105, 0.35);
+  border-radius: 28px;
+  background: #ffffff;
+  padding: 20px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c44a3f;
+  opacity: 0;
+  box-shadow: 0 8px 24px rgba(88, 62, 54, 0.12);
+  transform: scale(0, 0);
+  transition: linear 0.35s 0.25s;
+}
+
+.bunny-login-screen .bunny-alert::after,
+.bunny-login-screen .bunny-alert::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  bottom: -8px;
+  height: 20px;
+  width: 20px;
+  border: 1.5px solid rgba(232, 117, 105, 0.3);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(88, 62, 54, 0.08);
+}
+
+.bunny-login-screen .bunny-alert::before {
+  left: -30px;
+  bottom: -22px;
+  height: 12px;
+  width: 12px;
+}
+
+.bunny-login-form.wrong-entry {
+  animation: bunny-wrong-log 0.3s;
+}
+
+.bunny-login-form.wrong-entry .bunny-alert {
+  opacity: 1;
+  transform: scale(1, 1);
+}
+
+.bunny-login-footer {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.bunny-login-link {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-coral);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.bunny-login-link:hover {
+  color: var(--color-ink);
+}
+
+.bunny-login-demo-hint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+@keyframes bunny-wrong-log {
+  0%,
+  100% {
+    left: 0;
+  }
+  20%,
+  60% {
+    left: 16px;
+  }
+  40%,
+  80% {
+    left: -16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .bunny-login-form {
+    padding: 24px 26px 26px;
+  }
+  .bunny-login-screen .foot {
+    left: -34px;
+  }
+  .bunny-login-screen .foot.rgt {
+    right: -34px;
+  }
+  .bunny-login-screen .bunny-alert {
+    right: 6px;
+    top: -250px;
+    max-width: 190px;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bunny-login-form,
+  .bunny-login-screen .eye-ball,
+  .bunny-login-screen .bunny-btn,
+  .bunny-login-screen .form-group .form-label,
+  .bunny-login-screen .form-group .form-control,
+  .bunny-login-screen .bunny-alert {
+    transition-duration: 0.01ms !important;
+  }
+  .bunny-login-form.wrong-entry {
+    animation: none;
+  }
+}

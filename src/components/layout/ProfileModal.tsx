@@ -9,15 +9,17 @@ export interface ProfileModalProps {
   onSaveProfile: (nextName: string) => void
   onExportData: () => void
   onResetDemoData: () => void
+  onLogout: () => void
   onClose: () => void
 }
 
-/** หน้าต่างตั้งค่าโปรไฟล์ผู้ใช้ การเปลี่ยนภาษา ส่งออก JSON และรีเซ็ตข้อมูลเริ่มต้น */
+/** หน้าต่างตั้งค่าโปรไฟล์ผู้ใช้ การเปลี่ยนภาษา ส่งออก JSON รีเซ็ตข้อมูล และออกจากระบบ */
 export function ProfileModal({
   profile,
   onSaveProfile,
   onExportData,
   onResetDemoData,
+  onLogout,
   onClose,
 }: ProfileModalProps) {
   const { language, setLanguage, t } = useLanguage()
@@ -96,6 +98,16 @@ export function ProfileModal({
                 {t.profile.resetDemo}
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => {
+                onClose()
+                onLogout()
+              }}
+              className="secondary-button ml-auto"
+            >
+              {t.auth.logout}
+            </button>
           </div>
 
           {confirmingReset && (

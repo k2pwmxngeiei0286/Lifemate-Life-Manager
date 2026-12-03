@@ -9,20 +9,23 @@
 - **ชื่อโปรเจกต์:** Lifemate — Personal Life Manager (`package.json` ชื่อแพ็กเกจ `figma-make-app`, เวอร์ชัน `1.0.0`)
 - **เป้าหมายของแอป:** เว็บแอปพลิเคชันสำหรับจัดการชีวิตประจำวันแบบรวมศูนย์ (All-in-One Personal Life Manager) ที่รองรับ **2 ภาษา (ไทย / อังกฤษ)** พร้อมผู้ช่วย AI ชื่อ **"Lumi"** ที่เข้าใจคำสั่งภาษาธรรมชาติและคำสั่งเสียงทั้งไทย-อังกฤษ เพื่อบันทึกลงปฏิทิน รายการสิ่งที่ต้องทำ หรือรายรับ-รายจ่ายได้ทันที
 - **สภาพแวดล้อมการรัน (Runtime):** React 19 + TypeScript 5.7 + Vite 8 + Tailwind CSS v4 (รันในสภาพแวดล้อม Figma Make บนพอร์ต `8443`)
-- **สถานะการจัดเก็บข้อมูลปัจจุบัน:** ข้อมูลทั้งหมด (`profile`, `messages`, `events`, `notes`, `todos`, `transactions`, `language`, `dismissedNotifications`) ถูกบันทึกถาวรฝั่งเบราว์เซอร์ด้วย **`localStorage`** (ผ่าน Runtime Validation ใน [`storage.ts`](../src/utils/storage.ts)) พร้อมปุ่ม Export JSON Backup และ Reset Demo Data โดยยังไม่ได้เชื่อมต่อ Backend/Database ภายนอก
+- **สถานะการจัดเก็บข้อมูลปัจจุบัน:** ข้อมูลทั้งหมด (`accounts`, `session`, `profile`, `messages`, `events`, `notes`, `todos`, `transactions`, `language`, `dismissedNotifications`) ถูกบันทึกถาวรฝั่งเบราว์เซอร์ด้วย **`localStorage`** (ผ่าน Runtime Validation ใน [`storage.ts`](../src/utils/storage.ts)) พร้อมปุ่ม Export JSON Backup และ Reset Demo Data โดยเตรียมโครงสร้างฐานข้อมูล SQL ไว้ที่ [`database/schema.sql`](../database/schema.sql) ให้ผู้ใช้รันเองเมื่อเชื่อมต่อ Backend/Database (Rule 8)
 
 ---
 
 ## 2. ฟีเจอร์หลักของแอปพลิเคชัน (Core Features)
 
-คอมโพเนนต์หลัก [`src/App.tsx`](../src/App.tsx) ทำหน้าที่ดูแล State กลาง, `localStorage` Persistence, การแจ้งเตือน, `ProfileModal`, `UndoToast` และการสลับ 4 มุมมอง (`View`) ร่วมกับ [`LanguageContext`](../src/i18n/LanguageContext.tsx):
+คอมโพเนนต์หลัก [`src/App.tsx`](../src/App.tsx) ทำหน้าที่ดูแล Authentication Session, State กลาง, `localStorage` Persistence, การแจ้งเตือน, `ProfileModal`, `UndoToast` และการสลับ 4 มุมมอง (`View`) ร่วมกับ [`LanguageContext`](../src/i18n/LanguageContext.tsx):
 
-1. **Global Shell (`Header` + `Sidebar` + `ProfileModal` + `UndoToast`):**
+1. **Authentication (`auth` / [`BunnyLoginView`](../src/features/auth/BunnyLoginView.tsx) + [`BunnyMascot`](../src/features/auth/BunnyMascot.tsx)):**
+   - แสดงหน้าจอ **Bunny Login (Lifemate Theme)** เมื่อยังไม่มี Session (ใช้ React Hooks + Scoped CSS ใน [`bunnyLogin.css`](../src/features/auth/bunnyLogin.css) ที่อิงโทเคนสี/ฟอนต์ของโปรเจกต์หลักโดยไม่ใช้ jQuery): มาสคอตกระต่ายขยับลูกตาตามเมาส์, ยกการ์ดขึ้นเมื่อโฟกัส Password (`.up`), สั่นและแสดง Bubble แจ้งเตือนเมื่อกรอกผิด
+   - รองรับเข้าสู่ระบบด้วยบัญชีทดลอง (`avery` / `lifemate`), สมัครสมาชิกบัญชีใหม่ (`registerLocalAccount`), สลับภาษา EN/ไทย บนหน้า Login และปุ่ม **ออกจากระบบ (Sign out)** ใน `Sidebar` และ `ProfileModal`
+2. **Global Shell (`Header` + `Sidebar` + `ProfileModal` + `UndoToast`):**
    - **ปุ่มสลับภาษา (`EN / ไทย`)** ใน [`Header.tsx`](../src/components/layout/Header.tsx) เปลี่ยนภาษาได้ทันทีทุกหน้า พร้อมอัปเดต `<html lang>`, `<title>` และรูปแบบวันที่ (`en-US` / `th-TH`)
    - **Notifications Popover** ใน [`Header.tsx`](../src/components/layout/Header.tsx) แสดงแจ้งเตือนจริงจากนัดหมายวันนี้, รายการ To-do ค้างทำ, และแจ้งเตือนงบประมาณ กดสลับไปหน้านั้นๆ หรือล้างแจ้งเตือนได้
    - **Profile & Preferences Modal** ([`ProfileModal.tsx`](../src/components/layout/ProfileModal.tsx)) แก้ไขชื่อผู้ใช้ (เปลี่ยนคำทักทายตามช่วงเวลาจริงใน Header), เปลี่ยนภาษา, ส่งออกข้อมูล `.json` และรีเซ็ตข้อมูลเริ่มต้น
    - **Undo Toast** ([`UndoToast.tsx`](../src/components/ui/UndoToast.tsx)) แสดงแถบเลิกทำ 5 วินาทีหลังลบข้อมูลทุกประเภท
-2. **Assistant (`home` / [`HomeView`](../src/features/assistant/HomeView.tsx) + [`AssistantAside`](../src/features/assistant/AssistantAside.tsx)):**
+3. **Assistant (`home` / [`HomeView`](../src/features/assistant/HomeView.tsx) + [`AssistantAside`](../src/features/assistant/AssistantAside.tsx)):**
    - ห้องแชตกับผู้ช่วย **Lumi** รองรับ Quick Prompts 2 ภาษา, คำสั่งเสียงจริงผ่าน **Web Speech API** (`th-TH` / `en-US`), และเมนูเพิ่มเติม (ดูตัวอย่างคำสั่ง / ล้างประวัติแชต)
    - ใช้ `parseAssistantCommand` ([`aiParser.ts`](../src/utils/aiParser.ts)) แยกคำสั่งภาษาไทยและอังกฤษเข้าสู่ **Expenses**, **Notes & To-do**, หรือ **Calendar**
    - มีปุ่ม **Undo / ลบรายการที่ Lumi เพิ่มให้** บนข้อความตอบกลับ และปุ่มลบข้อความแชตแต่ละข้อความ
@@ -64,6 +67,8 @@ Lifemate Life Manager/
 ├── tsconfig.json              # การตั้งค่า TypeScript (strict: true, alias @/* -> ./src/*)
 ├── vite.config.ts             # การตั้งค่า Vite + React + Tailwind v4 + Figma Plugins
 ├── public/                    # ไฟล์ Static (favicon.png, .gitattributes)
+├── database/                  # สคริปต์ฐานข้อมูลสำหรับผู้ใช้รันเอง (Rule 8)
+│   └── schema.sql             # โครงสร้าง 8 ตาราง PostgreSQL / ANSI SQL
 ├── docs/                      # เอกสารบริหารจัดการโปรเจกต์
 │   ├── aboutproject.md        # (ไฟล์นี้) ภาพรวมและโครงสร้างปัจจุบันสำหรับ AI และทีม
 │   ├── TechStack.md           # รายการเทคโนโลยี Active / Reference และมาตรฐานที่ใช้อ้างอิง
@@ -88,6 +93,7 @@ Lifemate Life Manager/
     │   └── initialData.ts     # ค่าคงที่ส่วนกลาง (NAV_ITEMS, VIEW_TITLES, หมวดหมู่, Quick Prompts) และ Seed Data
     ├── utils/
     │   ├── aiParser.ts        # วิเคราะห์คำสั่งภาษาไทยและอังกฤษของ Lumi
+    │   ├── auth.ts            # ระบบตรวจสอบการ Login / Register และ Hash ฝั่ง Client
     │   ├── currency.ts        # จัดรูปแบบเงิน USD (formatMoney)
     │   ├── date.ts            # จัดการวันที่ (toISO, dateAt, parseISODate, formatISODate รองรับ locale)
     │   ├── id.ts              # สร้าง ID แบบไม่ซ้ำกัน (createUniqueId)
@@ -97,6 +103,7 @@ Lifemate Life Manager/
     │   ├── ui/                # คอมโพเนนต์พื้นฐาน (Field, Icon, Modal, SummaryCard, UndoToast)
     │   └── layout/            # โครงสร้างหลักของหน้า (Header, Sidebar, ProfileModal)
     └── features/
+        ├── auth/              # BunnyLoginView.tsx, BunnyMascot.tsx, bunnyLogin.css
         ├── assistant/         # HomeView.tsx, AssistantAside.tsx
         ├── calendar/          # CalendarView.tsx, EventModal.tsx, calendarUtils.ts
         ├── notes/             # NotesView.tsx, NoteModal.tsx

@@ -12,9 +12,10 @@ export interface SidebarProps {
   totalTodos: number
   userName: string
   onOpenProfile: () => void
+  onLogout: () => void
 }
 
-/** แถบเมนูด้านซ้ายพร้อมโลโก้ รายการนำทางหลัก การ์ดสรุป Daily glow และโปรไฟล์ผู้ใช้ */
+/** แถบเมนูด้านซ้ายพร้อมโลโก้ รายการนำทางหลัก การ์ดสรุป Daily glow โปรไฟล์ผู้ใช้ และปุ่มออกจากระบบ */
 export function Sidebar({
   active,
   onChange,
@@ -24,6 +25,7 @@ export function Sidebar({
   totalTodos,
   userName,
   onOpenProfile,
+  onLogout,
 }: SidebarProps) {
   const { t } = useLanguage()
   const progressPercent = totalTodos > 0 ? Math.round((completedTodos / totalTodos) * 100) : 0
@@ -120,6 +122,16 @@ export function Sidebar({
               <div className="text-xs text-muted">{t.app.freePlan}</div>
             </div>
             <Icon name="more" size={18} className="ml-auto text-muted" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onClose()
+              onLogout()
+            }}
+            className="mt-2 w-full rounded-xl border border-line bg-white/80 py-2 text-xs font-bold text-[#6f625f] transition hover:border-coral hover:bg-blush hover:text-coral"
+          >
+            {t.auth.logout}
           </button>
         </div>
       </aside>

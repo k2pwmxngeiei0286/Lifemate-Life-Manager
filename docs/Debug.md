@@ -11,7 +11,7 @@
 | รหัส | ระดับ | หมวดหมู่ | ตำแหน่งไฟล์ / สัญลักษณ์ | รายละเอียดและสถานะปัจจุบัน |
 | :--- | :---: | :--- | :--- | :--- |
 | **DBG-010** | Info | Local Tooling | [`package.json`](../package.json), [`.mise.toml`](../.mise.toml), [`.oxfmtrc.json`](../.oxfmtrc.json) | เครื่องนี้มี `node_modules/` จาก `npm` (ไฟล์ `package-lock.json` ถูก ignore ไว้ใน `.gitignore`/`.antigravityignore`) จึงรัน `npm run build`, `.\node_modules\.bin\tsc --noEmit` และ `.\node_modules\.bin\oxfmt` ได้โดยตรง แต่ `pnpm` และ `mise` ยังไม่ได้ติดตั้งใน `PATH` |
-| **DBG-019** | Info | Storage & Browser API | [`storage.ts`](../src/utils/storage.ts), [`HomeView.tsx`](../src/features/assistant/HomeView.tsx) | 1) ข้อมูลบันทึกถาวรใน **`localStorage`** ฝั่งเบราว์เซอร์ (ยังไม่เชื่อม Backend DB — หากต่อ DB ในอนาคตให้เตรียม SQL ให้ผู้ใช้รันเองตาม **Rule 10**)<br>2) ปุ่มไมโครโฟนใช้ Web Speech API (`SpeechRecognition`) ซึ่งเบราว์เซอร์บางตัว (เช่น Firefox หรือบริบทที่ไม่มีสิทธิ์ไมค์) จะแสดงข้อความแนะนำให้พิมพ์แทน |
+| **DBG-019** | Info | Storage & Browser API | [`storage.ts`](../src/utils/storage.ts), [`auth.ts`](../src/utils/auth.ts), [`database/schema.sql`](../database/schema.sql), [`HomeView.tsx`](../src/features/assistant/HomeView.tsx) | 1) ระบบ Auth และข้อมูลบันทึกถาวรใน **`localStorage`** ฝั่งเบราว์เซอร์ (ยังไม่เชื่อม Backend Server — ออกแบบ SQL 8 ตารางไว้ใน `database/schema.sql` ให้ผู้ใช้รันเองตาม **Rule 8** และ Production จริงต้องตรวจ Hash ด้วย `bcrypt`/`Argon2` ฝั่ง Backend)<br>2) ปุ่มไมโครโฟนใช้ Web Speech API (`SpeechRecognition`) ซึ่งเบราว์เซอร์บางตัว (เช่น Firefox หรือบริบทที่ไม่มีสิทธิ์ไมค์) จะแสดงข้อความแนะนำให้พิมพ์แทน |
 
 ---
 
@@ -21,6 +21,7 @@
 
 | อาการ / ขอบเขตปัญหา | ไฟล์หลักที่ต้องตรวจสอบ | จุดที่มักเกิด Bug / Edge Case |
 | :--- | :--- | :--- |
+| **หน้า Bunny Login / Auth / Logout / CSS รั่ว** | [`BunnyLoginView.tsx`](../src/features/auth/BunnyLoginView.tsx), [`BunnyMascot.tsx`](../src/features/auth/BunnyMascot.tsx), [`bunnyLogin.css`](../src/features/auth/bunnyLogin.css), [`auth.ts`](../src/utils/auth.ts) | ตรวจการครอบ CSS ใต้ `.bunny-login-screen`, `mousemove` และ `wrong-entry` timer cleanup, `authenticateAccount()`, `registerLocalAccount()`, และ `isAuthAccount`/`isNullableAuthSession` |
 | **ภาษาไม่เปลี่ยน / คำแปลขาด / วันที่ไม่เป็นภาษาไทย** | [`LanguageContext.tsx`](../src/i18n/LanguageContext.tsx), [`translations.ts`](../src/i18n/translations.ts), [`date.ts`](../src/utils/date.ts) | ตรวจว่าคีย์ใน `TRANSLATIONS.en` และ `TRANSLATIONS.th` ตรงกัน, ส่ง `locale` (`th-TH`/`en-US`) ให้ `formatISODate()` และ `formatCalendarHeading()`, และ `useLanguage()` อยู่ใต้ `LanguageProvider` |
 | **ข้อมูลไม่จำหลัง Refresh / ข้อมูลเสียใน Storage** | [`storage.ts`](../src/utils/storage.ts), [`src/App.tsx`](../src/App.tsx) | ตรวจ Runtime Type Guards (`isEventItem`, `isNote`, `isTodo`, `isTransaction`, `isMessage`, `isUserProfile`) และ `STORAGE_KEYS` (`lifemate.v1.*`) |
 | **คำสั่งแชต Lumi แปลผิดประเภท / ไทย-อังกฤษเพี้ยน** | [`aiParser.ts`](../src/utils/aiParser.ts) | ตรวจลำดับ `tryParseExpense` → `tryParseTodo` → `parseEvent`, Word Boundary (`\b`), คำสั่งไทย (`จ่าย`, `ซื้อ`, `บาท`, `เพิ่ม`, `พรุ่งนี้`, `วันนี้`, `โมง`, `บ่าย`), `resolveNextDateForDay()` และ `extractEventTime()` |

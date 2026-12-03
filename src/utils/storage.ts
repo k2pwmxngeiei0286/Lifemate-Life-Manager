@@ -1,5 +1,7 @@
 import type {
   AssistantCreatedRef,
+  AuthAccount,
+  AuthSession,
   EventItem,
   EventType,
   Language,
@@ -15,6 +17,8 @@ import type {
 /** คีย์มาตรฐานสำหรับจัดเก็บข้อมูลใน localStorage */
 export const STORAGE_KEYS = {
   LANGUAGE: 'lifemate.v1.language',
+  ACCOUNTS: 'lifemate.v1.accounts',
+  SESSION: 'lifemate.v1.session',
   PROFILE: 'lifemate.v1.profile',
   MESSAGES: 'lifemate.v1.messages',
   EVENTS: 'lifemate.v1.events',
@@ -154,6 +158,38 @@ export function isTransaction(value: unknown): value is Transaction {
     Number.isFinite(value.amount) &&
     typeof value.date === 'string' &&
     validKind
+  )
+}
+
+export function isAuthAccount(value: unknown): value is AuthAccount {
+  if (!isPlainRecord(value)) {
+    return false
+  }
+  return (
+    typeof value.id === 'number' &&
+    Number.isFinite(value.id) &&
+    typeof value.username === 'string' &&
+    value.username.trim() !== '' &&
+    typeof value.displayName === 'string' &&
+    typeof value.passwordHash === 'string' &&
+    typeof value.plan === 'string' &&
+    typeof value.createdAt === 'string'
+  )
+}
+
+export function isNullableAuthSession(value: unknown): value is AuthSession | null {
+  if (value === null) {
+    return true
+  }
+  if (!isPlainRecord(value)) {
+    return false
+  }
+  return (
+    typeof value.userId === 'number' &&
+    Number.isFinite(value.userId) &&
+    typeof value.username === 'string' &&
+    typeof value.displayName === 'string' &&
+    typeof value.loggedInAt === 'string'
   )
 }
 

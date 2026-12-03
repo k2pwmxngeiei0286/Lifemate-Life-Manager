@@ -108,3 +108,21 @@ export interface Message {
   createdRef?: AssistantCreatedRef
   reverted?: boolean
 }
+
+/** ข้อมูลบัญชีผู้ใช้สำหรับการเข้าสู่ระบบแบบ Client-side */
+export interface AuthAccount {
+  id: number
+  username: string
+  displayName: string
+  passwordHash: string
+  plan: string
+  createdAt: string
+}
+
+/** ข้อมูล Session การเข้าสู่ระบบปัจจุบัน */
+export interface AuthSession {
+  userId: number
+  username: string
+  displayName: string
+  loggedInAt: string
+}

@@ -11,6 +11,11 @@ import {
   INITIAL_TRANSACTIONS,
 } from '@/constants/initialData'
 import { HomeView } from '@/features/assistant/HomeView'
+import {
+  BunnyLoginView,
+  type RegisterInput,
+  type RegisterResult,
+} from '@/features/auth/BunnyLoginView'
 import { CalendarView } from '@/features/calendar/CalendarView'
 import { ExpensesView } from '@/features/expenses/ExpensesView'
 import { NotesView } from '@/features/notes/NotesView'
@@ -18,6 +23,8 @@ import { useLanguage } from '@/i18n/LanguageContext'
 import type { TranslationDictionary } from '@/i18n/translations'
 import type {
   AssistantCreatedRef,
+  AuthAccount,
+  AuthSession,
   EventItem,
   Message,
   Note,
@@ -27,15 +34,24 @@ import type {
   View,
 } from '@/types/life'
 import { parseAssistantCommand } from '@/utils/aiParser'
+import {
+  authenticateAccount,
+  createAuthSession,
+  DEFAULT_DEMO_ACCOUNT,
+  ensureAccountsInitialized,
+  registerLocalAccount,
+} from '@/utils/auth'
 import { dateAt } from '@/utils/date'
 import { createUniqueId } from '@/utils/id'
 import {
   clearLifemateDataStorage,
   createArrayGuard,
   DEFAULT_USER_PROFILE,
+  isAuthAccount,
   isEventItem,
   isMessage,
   isNote,
+  isNullableAuthSession,
   isStringList,
   isTodo,
   isTransaction,
@@ -45,6 +61,7 @@ import {
   writeStoredValue,
 } from '@/utils/storage'
 
+const isAuthAccountArray = createArrayGuard(isAuthAccount)
 const isMessageArray = createArrayGuard(isMessage)
 const isEventArray = createArrayGuard(isEventItem)
 const isNoteArray = createArrayGuard(isNote)
@@ -90,9 +107,17 @@ function getViewHeader(
   }
 }
 
-/** คอมโพเนนต์หลักของแอปพลิเคชัน Lifemate ที่ดูแล State กลาง การบันทึก localStorage และการสลับมุมมองทั้ง 4 หน้า */
+/** คอมโพเนนต์หลักของแอปพลิเคชัน Lifemate ที่ดูแล Authentication Session, State กลาง, localStorage และการสลับมุมมองทั้ง 4 หน้า */
 export default function App() {
   const { language, t } = useLanguage()
+  const [accounts, setAccounts] = useState<AuthAccount[]>(() =>
+    ensureAccountsInitialized(
+      readStoredValue(STORAGE_KEYS.ACCOUNTS, isAuthAccountArray, [DEFAULT_DEMO_ACCOUNT]),
+    ),
+  )
+  const [session, setSession] = useState<AuthSession | null>(() =>
+    readStoredValue(STORAGE_KEYS.SESSION, isNullableAuthSession, null),
+  )
   const [view, setView] = useState<View>('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const [profileModalOpen, setProfileModalOpen] = useState(false)
@@ -118,6 +143,14 @@ export default function App() {
   const [dismissedNotifications, setDismissedNotifications] = useState<string[]>(() =>
     readStoredValue(STORAGE_KEYS.DISMISSED_NOTIFICATIONS, isStringList, []),
   )
+
+  useEffect(() => {
+    writeStoredValue(STORAGE_KEYS.ACCOUNTS, accounts)
+  }, [accounts])
+
+  useEffect(() => {
+    writeStoredValue(STORAGE_KEYS.SESSION, session)
+  }, [session])
 
   useEffect(() => {
     writeStoredValue(STORAGE_KEYS.PROFILE, profile)
@@ -146,6 +179,34 @@ export default function App() {
   useEffect(() => {
     writeStoredValue(STORAGE_KEYS.DISMISSED_NOTIFICATIONS, dismissedNotifications)
   }, [dismissedNotifications])
+
+  const handleLogin = (username: string, password: string): boolean => {
+    const account = authenticateAccount(accounts, username, password)
+    if (!account) {
+      return false
+    }
+    setSession(createAuthSession(account))
+    setProfile({ name: account.displayName, plan: account.plan })
+    return true
+  }
+
+  const handleRegister = (input: RegisterInput): RegisterResult => {
+    const result = registerLocalAccount(accounts, input)
+    if (!result.ok) {
+      return { ok: false, error: result.error }
+    }
+    setAccounts(result.nextAccounts)
+    setSession(createAuthSession(result.account))
+    setProfile({ name: result.account.displayName, plan: result.account.plan })
+    return { ok: true }
+  }
+
+  const handleLogout = () => {
+    setSession(null)
+    setProfileModalOpen(false)
+    setMenuOpen(false)
+    setUndoState(null)
+  }
 
   const registerUndo = (label: string, restore: () => void) => {
     setUndoState({
@@ -270,6 +331,12 @@ export default function App() {
       return
     }
     setProfile((prev) => ({ ...prev, name: trimmed }))
+    if (session) {
+      setSession((prev) => (prev ? { ...prev, displayName: trimmed } : null))
+      setAccounts((all) =>
+        all.map((acc) => (acc.id === session.userId ? { ...acc, displayName: trimmed } : acc)),
+      )
+    }
   }
 
   const handleExportData = () => {
@@ -294,7 +361,11 @@ export default function App() {
 
   const handleResetDemoData = () => {
     clearLifemateDataStorage()
-    setProfile(DEFAULT_USER_PROFILE)
+    setProfile(
+      session
+        ? { name: session.displayName, plan: DEFAULT_USER_PROFILE.plan }
+        : DEFAULT_USER_PROFILE,
+    )
     setMessages(INITIAL_MESSAGES)
     setEvents(INITIAL_EVENTS)
     setNotes(INITIAL_NOTES)
@@ -302,6 +373,10 @@ export default function App() {
     setTransactions(INITIAL_TRANSACTIONS)
     setDismissedNotifications([])
     setUndoState(null)
+  }
+
+  if (!session) {
+    return <BunnyLoginView onLogin={handleLogin} onRegister={handleRegister} />
   }
 
   return (
@@ -315,6 +390,7 @@ export default function App() {
         totalTodos={todos.length}
         userName={profile.name}
         onOpenProfile={() => setProfileModalOpen(true)}
+        onLogout={handleLogout}
       />
       <main className="app-main">
         <Header
@@ -365,6 +441,7 @@ export default function App() {
           onSaveProfile={handleSaveProfileName}
           onExportData={handleExportData}
           onResetDemoData={handleResetDemoData}
+          onLogout={handleLogout}
           onClose={() => setProfileModalOpen(false)}
         />
       )}
